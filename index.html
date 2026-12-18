@@ -725,9 +725,9 @@ const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBh
    بە کۆدی وڵاتەوە بنووسە، بێ + و بێ 0 ی سەرەتا: 07513838030 → 9647513838030
    ===================================================== */
 const WHATSAPP_NUMBER = '9647513838030';
-/* 💬 ناوی پەیجی فەیسبووک بۆ مێسنجەر (ئەو بەشەی دوای facebook.com/ دێت، یان ژمارەی ID ی پەیج).
+/* 💬 مێسنجەر — ژمارەی ID ی ئەکاونتی فەیسبووک (تەنها ژمارە، وەک '100012345678901').
    ئەگەر بەتاڵ بێت، دوگمەی مێسنجەر دەرناکەوێت. */
-const MESSENGER_PAGE = 'aranfastfood';
+const MESSENGER_ID = '61590363565649';
 
 const BUCKET='menu-images';
 const FALLBACK_IMG='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&q=80';
@@ -736,7 +736,7 @@ const CONFIGURED=!SUPABASE_URL.startsWith('YOUR_') && !SUPABASE_ANON_KEY.startsW
 const sb=(CONFIGURED && window.supabase) ? window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY) : null;
 
 const TX={
-  ku:{open:'ئێستا کراوەیە',orTxt:'یان',msBtn:'ناردن بە مێسنجەر',msCopied:'نامەکە کۆپی کرا — ئەگەر لە مێسنجەر نەنووسرابوو، Paste بکە و بینێرە',closed:'ئێستا داخراوە',closedMsg:'ڕێستۆرانت ئێستا داخراوە، تکایە دواتر داوا بکە',closedBan:'ئێستا داخراوین — دەتوانیت مێنیوەکە ببینیت',na:'بەردەست نییە',naMsg:'ئەم خواردنە ئێستا بەردەست نییە',tagline:'تامێکی نوێ، کاتێکی خۆش',sub:'خواردنەکانت هەڵبژێرە و ڕاستەوخۆ بە واتسئەپ داوای بکە.',cta:'بینینی مێنیو',nyTo:'ماوە بۆ ساڵی',d:'ڕۆژ',h:'کاتژمێر',m:'خولەک',sec:'چرکە',nyTap:'دەستی لێبدە بۆ ئاگربازی 🎆',nyNow:'بەخێربێیت',
+  ku:{open:'ئێستا کراوەیە',orTxt:'یان',msBtn:'ناردن بە مێسنجەر',msCopied:'نامەکە کۆپی کرا ✓ لە مێسنجەر Paste بکە و بینێرە',closed:'ئێستا داخراوە',closedMsg:'ڕێستۆرانت ئێستا داخراوە، تکایە دواتر داوا بکە',closedBan:'ئێستا داخراوین — دەتوانیت مێنیوەکە ببینیت',na:'بەردەست نییە',naMsg:'ئەم خواردنە ئێستا بەردەست نییە',tagline:'تامێکی نوێ، کاتێکی خۆش',sub:'خواردنەکانت هەڵبژێرە و ڕاستەوخۆ بە واتسئەپ داوای بکە.',cta:'بینینی مێنیو',nyTo:'ماوە بۆ ساڵی',d:'ڕۆژ',h:'کاتژمێر',m:'خولەک',sec:'چرکە',nyTap:'دەستی لێبدە بۆ ئاگربازی 🎆',nyNow:'بەخێربێیت',
     addr:'رێگای گشتی رواندز - تەنیشت کۆسار پڵەس',cur:'دینار',from:'لە',search:'گەڕان بۆ خواردن...',items:'خواردن',
     noRes:'هیچ خواردنێک نەدۆزرایەوە',notice:'ئاگاداربە نرخەکان گۆڕدراون',size:'قەبارە هەڵبژێرە',qty:'ژمارە',
     add:'زیادکردن',added:'زیاد کرا بۆ داواکاری ✓',view:'بینینی داواکاری',order:'داواکارییەکەت',clear:'سڕینەوەی هەموو',
@@ -745,7 +745,7 @@ const TX={
     locWait:'⏳ چاوەڕێ بکە...',locErr:'نەتوانرا شوێنەکەت وەربگیرێت',send:'ناردنی داواکاری بە واتسئەپ',
     errName:'تکایە ناوت بنووسە',errPhone:'ژمارەی مۆبایل دروست نییە',errAddr:'تکایە ناونیشانەکەت بنووسە',empty:'داواکارییەکەت بەتاڵە',
     sent:'واتسئەپ کرایەوە — تەنها دوگمەی ناردن دابگرە',hint:'دوای کلیک، واتسئەپ دەکرێتەوە و داواکارییەکەت ئامادەیە بۆ ناردن.',clearQ:'هەموو داواکارییەکە بسڕدرێتەوە؟'},
-  ar:{open:'مفتوح الآن',orTxt:'أو',msBtn:'إرسال عبر ماسنجر',msCopied:'تم نسخ الطلب — إذا لم يظهر في ماسنجر، الصقه وأرسله',closed:'مغلق الآن',closedMsg:'المطعم مغلق الآن، يرجى الطلب لاحقاً',closedBan:'نحن مغلقون الآن — يمكنك تصفح القائمة',na:'غير متوفر',naMsg:'هذا الصنف غير متوفر حالياً',tagline:'طعم جديد، وقت ممتع',sub:'اختر أطباقك واطلب مباشرة عبر واتساب.',cta:'تصفح القائمة',nyTo:'باقي على عام',d:'يوم',h:'ساعة',m:'دقيقة',sec:'ثانية',nyTap:'اضغط لمشاهدة الألعاب النارية 🎆',nyNow:'أهلاً',
+  ar:{open:'مفتوح الآن',orTxt:'أو',msBtn:'إرسال عبر ماسنجر',msCopied:'تم نسخ الطلب ✓ الصقه في ماسنجر وأرسله',closed:'مغلق الآن',closedMsg:'المطعم مغلق الآن، يرجى الطلب لاحقاً',closedBan:'نحن مغلقون الآن — يمكنك تصفح القائمة',na:'غير متوفر',naMsg:'هذا الصنف غير متوفر حالياً',tagline:'طعم جديد، وقت ممتع',sub:'اختر أطباقك واطلب مباشرة عبر واتساب.',cta:'تصفح القائمة',nyTo:'باقي على عام',d:'يوم',h:'ساعة',m:'دقيقة',sec:'ثانية',nyTap:'اضغط لمشاهدة الألعاب النارية 🎆',nyNow:'أهلاً',
     addr:'طريق رواندوز العام - بجانب كوسار بلاس',cur:'د.ع',from:'من',search:'ابحث عن طبق...',items:'أصناف',
     noRes:'لا توجد نتائج',notice:'انتبه، تم تغيير الأسعار',size:'اختر الحجم',qty:'الكمية',
     add:'أضف',added:'تمت الإضافة إلى الطلب ✓',view:'عرض الطلب',order:'طلبك',clear:'حذف الكل',
@@ -754,7 +754,7 @@ const TX={
     locWait:'⏳ انتظر...',locErr:'تعذر تحديد الموقع',send:'إرسال الطلب عبر واتساب',
     errName:'يرجى كتابة الاسم',errPhone:'رقم الموبايل غير صحيح',errAddr:'يرجى كتابة العنوان',empty:'طلبك فارغ',
     sent:'تم فتح واتساب — اضغط زر الإرسال فقط',hint:'بعد الضغط يُفتح واتساب وطلبك جاهز للإرسال.',clearQ:'حذف الطلب بالكامل؟'},
-  en:{open:'Open now',orTxt:'or',msBtn:'Send via Messenger',msCopied:'Order copied — if it is not in Messenger, paste it and send',closed:'Closed now',closedMsg:'We are closed right now — please order later',closedBan:'We are closed now — feel free to browse the menu',na:'Unavailable',naMsg:'This item is not available right now',tagline:'A new taste, a great time',sub:'Pick your favourites and order directly on WhatsApp.',cta:'Explore the menu',nyTo:'Countdown to',d:'Days',h:'Hours',m:'Min',sec:'Sec',nyTap:'Tap for fireworks 🎆',nyNow:'Welcome',
+  en:{open:'Open now',orTxt:'or',msBtn:'Send via Messenger',msCopied:'Order copied ✓ paste it in Messenger and send',closed:'Closed now',closedMsg:'We are closed right now — please order later',closedBan:'We are closed now — feel free to browse the menu',na:'Unavailable',naMsg:'This item is not available right now',tagline:'A new taste, a great time',sub:'Pick your favourites and order directly on WhatsApp.',cta:'Explore the menu',nyTo:'Countdown to',d:'Days',h:'Hours',m:'Min',sec:'Sec',nyTap:'Tap for fireworks 🎆',nyNow:'Welcome',
     addr:'Rawanduz Main Road - Next to Kosar Plus',cur:'IQD',from:'from',search:'Search the menu...',items:'items',
     noRes:'No dishes found',notice:'Attention: prices have changed',size:'Choose a size',qty:'Quantity',
     add:'Add',added:'Added to your order ✓',view:'View order',order:'Your order',clear:'Clear all',
@@ -918,7 +918,7 @@ function renderAll(){
   el('coHint').textContent=t('hint');
   el('orTxt').textContent=t('orTxt');
   el('msTxt').textContent=t('msBtn');
-  el('altSend').classList.toggle('on',!!MESSENGER_PAGE);
+  el('altSend').classList.toggle('on',/^\d{5,}$/.test(MESSENGER_ID));
   el('mSizesLbl').textContent=t('size');
   el('mQtyLbl').textContent=t('qty');
   updateLocBtn();
@@ -1264,13 +1264,11 @@ function sendOrder(via){
   if(custLoc) msg+=`\nشوێن: ${custLoc}`;
 
   if(via==='ms'){
-    // copy first (in case Messenger ignores the text), then open the page's chat with the text
+    // the order is copied, then the Messenger app opens straight on the restaurant's chat
     copyText(msg);
-    const url=`https://m.me/${encodeURIComponent(MESSENGER_PAGE)}?text=${encodeURIComponent(msg)}`;
-    const w=window.open(url,'_blank');
-    if(!w) location.href=url;
     closeOv('cartOv');
-    toast(t('msCopied'),7000);
+    toast(t('msCopied'),8000);
+    location.href=`fb-messenger://user-thread/${MESSENGER_ID}`;
     return; // keep the order in the cart in case it has to be pasted again
   }
   const url=`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
