@@ -90,7 +90,8 @@ img{display:block}
 .plate{position:absolute;inset:18%;border-radius:50%;overflow:hidden;animation:float 6s ease-in-out infinite;
   box-shadow:0 0 0 8px rgba(255,244,230,.06),0 0 0 9px var(--line2),0 40px 70px rgba(0,0,0,.6),0 0 90px rgba(255,106,31,.35)}
 .plate img{width:100%;height:100%;object-fit:cover;animation:spin 90s linear infinite}
-.pill{position:absolute;z-index:3;top:4%;inset-inline-end:-2%;display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:800;
+.pill-row{display:flex;justify-content:center;margin-bottom:18px}
+.pill{position:relative;z-index:3;display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:800;
   padding:7px 12px;border-radius:999px;background:color-mix(in srgb,var(--bg) 60%,transparent);border:1px solid var(--line2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .pill i{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.2),0 0 12px #4ade80}
 .hero h1{position:relative;font-size:clamp(96px,30vw,240px);font-weight:900;line-height:.9;margin-top:-.32em;letter-spacing:-.03em;
@@ -322,6 +323,42 @@ body.admin .admin-bar{display:flex}
 .toast{position:fixed;left:50%;top:78px;transform:translateX(-50%);z-index:400;background:var(--ember);color:#1a0b02;padding:11px 20px;border-radius:999px;
   font-size:13px;font-weight:900;box-shadow:0 14px 40px rgba(255,106,31,.45);display:none;max-width:90vw;text-align:center;animation:sheet .3s ease}
 
+/* iOS: fill the area behind Safari's bottom bar */
+.overlay::after{content:'';position:fixed;left:0;right:0;top:100%;height:260px;background:inherit;backdrop-filter:inherit;-webkit-backdrop-filter:inherit;pointer-events:none}
+.modal{box-shadow:var(--shadow-lg),0 260px 0 0 var(--surface)}
+.modal{padding-bottom:env(safe-area-inset-bottom)}
+
+/* ---------- NEW YEAR ---------- */
+.ny{display:none}
+html.nyon .ny{display:block}
+.countdown{position:relative;margin:26px auto 0;max-width:420px;padding:18px 16px 16px;border-radius:28px;cursor:pointer;overflow:hidden;
+  background:linear-gradient(160deg,rgba(255,194,82,.14),rgba(255,106,31,.05) 50%,rgba(255,255,255,.03));border:1px solid rgba(255,194,82,.35);
+  box-shadow:0 20px 60px rgba(255,106,31,.18),inset 0 1px 0 rgba(255,255,255,.12);-webkit-tap-highlight-color:transparent;transition:transform .2s}
+.countdown:active{transform:scale(.97)}
+.countdown::before{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,240,200,.18) 50%,transparent 70%);background-size:250% 100%;animation:shine 4s linear infinite;pointer-events:none}
+.cd-t{display:flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:800;color:var(--ink2)}
+.cd-t b{font-size:15px;font-weight:900;background:var(--ember);-webkit-background-clip:text;background-clip:text;color:transparent;direction:ltr}
+.cd-g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px;direction:ltr}
+.cd-g div{border-radius:16px;padding:10px 0 8px;background:rgba(0,0,0,.28);border:1px solid var(--line)}
+html.light .cd-g div{background:rgba(255,255,255,.7)}
+.cd-g b{display:block;font-size:28px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums;
+  background:linear-gradient(180deg,#fff7e6,#ffc252);-webkit-background-clip:text;background-clip:text;color:transparent}
+html.light .cd-g b{background-image:linear-gradient(180deg,#c2410c,#7a3a08)}
+.cd-g small{font-size:10.5px;font-weight:800;color:var(--muted)}
+.cd-h{font-size:11px;font-weight:700;color:var(--muted);margin-top:10px}
+.cd-big{font-size:58px;font-weight:900;line-height:1;margin-top:6px;background:var(--ember);-webkit-background-clip:text;background-clip:text;color:transparent;direction:ltr}
+.ornaments{position:absolute;top:66px;left:0;right:0;height:240px;pointer-events:none;z-index:1}
+.orn{position:absolute;top:0;transform-origin:50% 0;animation:swing 4.5s ease-in-out infinite alternate}
+.orn::before{content:'';display:block;width:1px;margin:0 auto;height:var(--l);background:linear-gradient(var(--line2),rgba(255,194,82,.6))}
+.orn i{display:block;width:var(--s);height:var(--s);border-radius:50%;margin-top:-2px;position:relative;
+  background:radial-gradient(circle at 32% 28%,#fff8e0 0 8%,var(--c) 38%,color-mix(in srgb,var(--c) 45%,#000) 100%);
+  box-shadow:0 0 22px color-mix(in srgb,var(--c) 60%,transparent)}
+.orn i::before{content:'';position:absolute;top:-5px;left:50%;width:30%;height:7px;margin-left:-15%;border-radius:2px;background:linear-gradient(#f3d27a,#a87a24)}
+.orn i.star{border-radius:0;background:none;box-shadow:none;font-size:var(--s);line-height:1;color:var(--c);text-shadow:0 0 14px var(--c);margin-top:-4px}
+.orn i.star::before{display:none}
+@keyframes swing{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+#fw{position:fixed;inset:0;width:100%;height:100%;z-index:58;pointer-events:none}
+
 /* ---------- SNOW ---------- */
 #snow{position:fixed;inset:0;width:100%;height:100%;z-index:55;pointer-events:none;display:none}
 html.snowy #snow{display:block}
@@ -331,6 +368,7 @@ html.snowy #snow{display:block}
 </head>
 <body>
 <canvas id="snow" aria-hidden="true"></canvas>
+<canvas id="fw" aria-hidden="true"></canvas>
 
 <!-- HEADER -->
 <header class="hdr" id="hdr">
@@ -353,14 +391,15 @@ html.snowy #snow{display:block}
 <!-- HERO -->
 <section class="hero" id="top">
   <div class="sparks" id="sparks" aria-hidden="true"></div>
+  <div class="ornaments ny" id="ornaments" aria-hidden="true"></div>
   <div class="hero-in">
+    <div class="pill-row"><span class="pill"><i></i><span id="oTxt"></span></span></div>
     <div class="stage">
       <div class="glow"></div>
       <svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="circ" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs>
         <text><textPath href="#circ" textLength="548">ARAN FAST FOOD ✦ PIZZA ✦ BURGER ✦ SHAWARMA ✦</textPath></text></svg>
       <div class="ring2"></div>
       <div class="plate"><img id="heroPlate" src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800&q=80" alt="" onerror="this.style.opacity=0"></div>
-      <span class="pill"><i></i><span id="oTxt"></span></span>
     </div>
     <h1>ئاران</h1>
     <p class="tag" id="tagLine"></p>
@@ -370,6 +409,7 @@ html.snowy #snow{display:block}
       <span class="chipx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span id="heroAddr"></span></span>
     </div>
     <a class="cta" href="#menu"><span id="ctaTxt"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+    <div class="countdown ny" id="countdown" onclick="fireShow(6)"></div>
   </div>
 </section>
 
@@ -586,7 +626,7 @@ const CONFIGURED=!SUPABASE_URL.startsWith('YOUR_') && !SUPABASE_ANON_KEY.startsW
 const sb=(CONFIGURED && window.supabase) ? window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY) : null;
 
 const TX={
-  ku:{open:'ئێستا کراوەیە',tagline:'تامێکی نوێ، کاتێکی خۆش',sub:'خواردنەکانت هەڵبژێرە و ڕاستەوخۆ بە واتسئەپ داوای بکە.',cta:'بینینی مێنیو',
+  ku:{open:'ئێستا کراوەیە',tagline:'تامێکی نوێ، کاتێکی خۆش',sub:'خواردنەکانت هەڵبژێرە و ڕاستەوخۆ بە واتسئەپ داوای بکە.',cta:'بینینی مێنیو',nyTo:'ماوە بۆ ساڵی',d:'ڕۆژ',h:'کاتژمێر',m:'خولەک',sec:'چرکە',nyTap:'دەستی لێبدە بۆ ئاگربازی 🎆',nyNow:'بەخێربێیت',
     addr:'رێگای گشتی رواندز - تەنیشت کۆسار پڵەس',cur:'دینار',from:'لە',search:'گەڕان بۆ خواردن...',items:'خواردن',
     noRes:'هیچ خواردنێک نەدۆزرایەوە',notice:'ئاگاداربە نرخەکان گۆڕدراون',size:'قەبارە هەڵبژێرە',qty:'ژمارە',
     add:'زیادکردن',added:'زیاد کرا بۆ داواکاری ✓',view:'بینینی داواکاری',order:'داواکارییەکەت',clear:'سڕینەوەی هەموو',
@@ -595,7 +635,7 @@ const TX={
     locWait:'⏳ چاوەڕێ بکە...',locErr:'نەتوانرا شوێنەکەت وەربگیرێت',send:'ناردنی داواکاری بە واتسئەپ',
     errName:'تکایە ناوت بنووسە',errPhone:'ژمارەی مۆبایل دروست نییە',errAddr:'تکایە ناونیشانەکەت بنووسە',empty:'داواکارییەکەت بەتاڵە',
     sent:'واتسئەپ کرایەوە — تەنها دوگمەی ناردن دابگرە',hint:'دوای کلیک، واتسئەپ دەکرێتەوە و داواکارییەکەت ئامادەیە بۆ ناردن.',clearQ:'هەموو داواکارییەکە بسڕدرێتەوە؟'},
-  ar:{open:'مفتوح الآن',tagline:'طعم جديد، وقت ممتع',sub:'اختر أطباقك واطلب مباشرة عبر واتساب.',cta:'تصفح القائمة',
+  ar:{open:'مفتوح الآن',tagline:'طعم جديد، وقت ممتع',sub:'اختر أطباقك واطلب مباشرة عبر واتساب.',cta:'تصفح القائمة',nyTo:'باقي على عام',d:'يوم',h:'ساعة',m:'دقيقة',sec:'ثانية',nyTap:'اضغط لمشاهدة الألعاب النارية 🎆',nyNow:'أهلاً',
     addr:'طريق رواندوز العام - بجانب كوسار بلاس',cur:'د.ع',from:'من',search:'ابحث عن طبق...',items:'أصناف',
     noRes:'لا توجد نتائج',notice:'انتبه، تم تغيير الأسعار',size:'اختر الحجم',qty:'الكمية',
     add:'أضف',added:'تمت الإضافة إلى الطلب ✓',view:'عرض الطلب',order:'طلبك',clear:'حذف الكل',
@@ -604,7 +644,7 @@ const TX={
     locWait:'⏳ انتظر...',locErr:'تعذر تحديد الموقع',send:'إرسال الطلب عبر واتساب',
     errName:'يرجى كتابة الاسم',errPhone:'رقم الموبايل غير صحيح',errAddr:'يرجى كتابة العنوان',empty:'طلبك فارغ',
     sent:'تم فتح واتساب — اضغط زر الإرسال فقط',hint:'بعد الضغط يُفتح واتساب وطلبك جاهز للإرسال.',clearQ:'حذف الطلب بالكامل؟'},
-  en:{open:'Open now',tagline:'A new taste, a great time',sub:'Pick your favourites and order directly on WhatsApp.',cta:'Explore the menu',
+  en:{open:'Open now',tagline:'A new taste, a great time',sub:'Pick your favourites and order directly on WhatsApp.',cta:'Explore the menu',nyTo:'Countdown to',d:'Days',h:'Hours',m:'Min',sec:'Sec',nyTap:'Tap for fireworks 🎆',nyNow:'Welcome',
     addr:'Rawanduz Main Road - Next to Kosar Plus',cur:'IQD',from:'from',search:'Search the menu...',items:'items',
     noRes:'No dishes found',notice:'Attention: prices have changed',size:'Choose a size',qty:'Quantity',
     add:'Add',added:'Added to your order ✓',view:'View order',order:'Your order',clear:'Clear all',
@@ -751,6 +791,7 @@ function renderAll(){
   el('mSizesLbl').textContent=t('size');
   el('mQtyLbl').textContent=t('qty');
   updateLocBtn();
+  if(typeof renderCountdown==='function'&&NY_SEASON) renderCountdown();
   renderCats();
   renderContent();
   renderCart();
@@ -1044,6 +1085,7 @@ function sendOrder(){
   CART=[];saveCart();el('oNote').value='';
   closeOv('cartOv');
   toast(t('sent'),4500);
+  if(NY_SEASON) setTimeout(()=>fireShow(5),400);
 }
 
 /* =====================================================
@@ -1422,6 +1464,70 @@ document.addEventListener('visibilitychange',()=>{
   if(document.hidden) snowStop(); else if(SNOW_SEASON) snowStart();
 });
 
+/* =====================================================
+   🎆 سەری ساڵ — هەمان کاتی بەفرەکە (١ی دیسەمبەر تا ٧ی جانیوەری)
+   ===================================================== */
+const NY_SEASON=SNOW_SEASON;
+function nyTarget(){const n=new Date();return new Date(n.getMonth()===11?n.getFullYear()+1:n.getFullYear(),0,1,0,0,0)}
+let nyCelebrated=false;
+function renderCountdown(){
+  const box=el('countdown'); if(!box||!NY_SEASON) return;
+  const tg=nyTarget(), diff=tg-new Date(), y=tg.getFullYear();
+  if(diff<=0||new Date().getMonth()===0){
+    box.innerHTML=`<div class="cd-t">${t('nyNow')}</div><div class="cd-big">${new Date().getMonth()===0?new Date().getFullYear():y} ✨</div><div class="cd-h">${t('nyTap')}</div>`;
+    if(!nyCelebrated&&diff<=0&&diff>-60000){nyCelebrated=true;fireShow(30)}
+    return;
+  }
+  const s=Math.floor(diff/1000),D=Math.floor(s/86400),H=Math.floor(s%86400/3600),M=Math.floor(s%3600/60),S=s%60,p=n=>String(n).padStart(2,'0');
+  box.innerHTML=`<div class="cd-t">🎆 ${t('nyTo')} <b>${y}</b></div>
+    <div class="cd-g"><div><b>${D}</b><small>${t('d')}</small></div><div><b>${p(H)}</b><small>${t('h')}</small></div><div><b>${p(M)}</b><small>${t('m')}</small></div><div><b>${p(S)}</b><small>${t('sec')}</small></div></div>
+    <div class="cd-h">${t('nyTap')}</div>`;
+}
+function makeOrnaments(){
+  const o=el('ornaments'); if(!o) return;
+  const list=[[5,70,22,'#e5321f'],[15,120,16,'#ffc252','✦'],[24,48,18,'#ffc252'],[78,56,18,'#ff6a1f'],[87,128,24,'#ffc252'],[95,80,14,'#e5321f','✦']];
+  o.innerHTML=list.map(([x,l,sz,c,st],i)=>`<span class="orn" style="left:${x}%;--l:${l}px;--s:${sz}px;--c:${c};animation-delay:-${i*0.7}s;animation-duration:${3.8+i*0.4}s"><i class="${st?'star':''}">${st||''}</i></span>`).join('');
+}
+
+/* fireworks */
+const FW={c:null,ctx:null,p:[],raf:0,W:0,H:0};
+function fwSize(){const c=FW.c,d=Math.min(devicePixelRatio||1,2);FW.W=innerWidth;FW.H=innerHeight;c.width=FW.W*d;c.height=FW.H*d;FW.ctx.setTransform(d,0,0,d,0,0)}
+function fwLoop(){
+  const x=FW.ctx;x.clearRect(0,0,FW.W,FW.H);x.globalCompositeOperation='lighter';
+  for(let i=FW.p.length-1;i>=0;i--){
+    const q=FW.p[i];
+    if(q.rocket){
+      q.x+=q.vx;q.y+=q.vy;q.vy+=0.06;
+      x.fillStyle='rgba(255,210,140,.9)';x.beginPath();x.arc(q.x,q.y,2,0,6.283);x.fill();
+      FW.p.push({x:q.x,y:q.y,vx:(Math.random()-.5)*.4,vy:.6,life:18,max:18,col:'255,170,80',r:1.2});
+      if(q.vy>=-.6){FW.p.splice(i,1);fwBurst(q.x,q.y);continue}
+    }else{
+      q.vx*=.985;q.vy=q.vy*.985+.045;q.x+=q.vx;q.y+=q.vy;q.life--;
+      if(q.life<=0){FW.p.splice(i,1);continue}
+      const a=q.life/q.max;x.fillStyle=`rgba(${q.col},${a})`;x.beginPath();x.arc(q.x,q.y,q.r*(.5+a*.6),0,6.283);x.fill();
+    }
+  }
+  if(FW.p.length) FW.raf=requestAnimationFrame(fwLoop); else{FW.raf=0;x.clearRect(0,0,FW.W,FW.H)}
+}
+function fwBurst(cx,cy){
+  const cols=['255,194,82','255,106,31','255,240,214','255,77,109','125,211,252','163,230,53','216,180,254'];
+  const c1=cols[(Math.random()*cols.length)|0],c2=cols[(Math.random()*cols.length)|0];
+  const n=70+(Math.random()*40|0),ring=Math.random()<.35;
+  for(let i=0;i<n;i++){
+    const a=Math.PI*2*i/n+Math.random()*.1,sp=ring?4.2:(1+Math.random()*4.6);
+    FW.p.push({x:cx,y:cy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:60+Math.random()*40|0,max:100,col:i%3?c1:c2,r:1.6+Math.random()*1.2});
+  }
+}
+function fwRocket(){
+  const x=FW.W*(.15+Math.random()*.7),ty=FW.H*(.12+Math.random()*.3);
+  const vy=-Math.sqrt(2*0.06*(FW.H-ty));
+  FW.p.push({rocket:true,x,y:FW.H+5,vx:(Math.random()-.5)*1.2,vy});
+}
+function fireShow(n){
+  if(!FW.c){FW.c=el('fw');FW.ctx=FW.c.getContext('2d');fwSize();addEventListener('resize',fwSize)}
+  for(let i=0;i<n;i++) setTimeout(()=>{fwRocket();if(!FW.raf) FW.raf=requestAnimationFrame(fwLoop)},i*(260+Math.random()*260));
+}
+
 /* ---------------- START ---------------- */
 async function init(){
   const th=lsGet(THEME_KEY);
@@ -1432,6 +1538,11 @@ async function init(){
   ['ku','ar','en'].forEach(x=>el('b'+x[0].toUpperCase()+x.slice(1)).classList.toggle('on',x===l));
   el('yr').textContent=new Date().getFullYear();
   makeSparks();
+  if(NY_SEASON){
+    document.documentElement.classList.add('nyon');
+    makeOrnaments();renderCountdown();setInterval(renderCountdown,1000);
+    setTimeout(()=>fireShow(4),1400);
+  }
   const nav=document.querySelector('.cats');
   addEventListener('scroll',()=>{el('hdr').classList.toggle('scrolled',scrollY>8);nav.classList.toggle('stuck',nav.getBoundingClientRect().top<=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdr'))+1)},{passive:true});
   if(SNOW_SEASON){document.documentElement.classList.add('snowy');snowStart()}
