@@ -462,6 +462,22 @@ html.light .sh-closed{color:#b3202f}
 .alt-send .or::before,.alt-send .or::after{content:'';flex:1;height:1px;background:var(--line2)}
 .btn.ms{height:52px;font-size:14.5px;color:#fff;background:linear-gradient(135deg,#0a7cff,#7b4dff 55%,#d145ff);box-shadow:0 12px 30px rgba(10,124,255,.3),inset 0 1px 0 rgba(255,255,255,.3)}
 .btn.ms svg{width:22px;height:22px}
+.ms-guide{text-align:center}
+.ms-ok{width:68px;height:68px;margin:6px auto 12px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(135deg,#0a7cff,#7b4dff 55%,#d145ff);box-shadow:0 14px 34px rgba(10,124,255,.35);animation:pop .5s ease}
+.ms-ok span{color:#fff;font-size:32px;font-weight:900;line-height:1}
+.ms-guide h2{font-size:21px;font-weight:900}
+.ms-sub{font-size:13px;color:var(--muted);margin-top:4px}
+.ms-steps{display:flex;flex-direction:column;gap:10px;margin:20px 0 18px;text-align:start}
+.ms-step{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;background:var(--glass);border:1px solid var(--line)}
+.ms-step>b{width:34px;height:34px;flex-shrink:0;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:900;color:#fff;
+  background:linear-gradient(135deg,#0a7cff,#7b4dff)}
+.ms-step>div{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.ms-step strong{font-size:14px;font-weight:800}
+.ms-step small{font-size:11.5px;color:var(--muted);font-weight:600}
+.paste-chip{margin-top:6px;direction:ltr;font-size:12px;font-weight:700;color:#111;background:#f2f2f2;border-radius:8px;padding:4px 10px;
+  box-shadow:0 4px 12px rgba(0,0,0,.3);position:relative}
+.paste-chip::after{content:'';position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:#f2f2f2}
 </style>
 </head>
 <body>
@@ -590,6 +606,25 @@ html.light .sh-closed{color:#b3202f}
         </button>
       </div>
       <p class="hint" id="coHint"></p>
+    </div>
+  </div>
+</div>
+
+<!-- MESSENGER GUIDE -->
+<div class="overlay" id="msOv" style="display:none" onclick="if(event.target===this)closeOv('msOv')">
+  <div class="modal ms-guide">
+    <div class="modal-handle"></div>
+    <div class="form-body">
+      <div class="ms-ok"><span>✓</span></div>
+      <h2 id="msgTitle"></h2>
+      <p class="ms-sub" id="msgSub"></p>
+      <div class="ms-steps">
+        <div class="ms-step"><b>1</b><div><strong id="msS1"></strong><small id="msS1b"></small></div></div>
+        <div class="ms-step"><b>2</b><div><strong id="msS2"></strong><small id="msS2b"></small><span class="paste-chip">Paste</span></div></div>
+        <div class="ms-step"><b>3</b><div><strong id="msS3"></strong><small id="msS3b"></small></div></div>
+      </div>
+      <button class="btn ms" onclick="msOpen()"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.4 2 2 6.1 2 11.6c0 2.9 1.2 5.4 3.1 7.1.2.1.3.4.3.6l.1 1.8a.8.8 0 0 0 1.1.7l2-.9c.2-.1.4-.1.6 0 .9.3 1.8.4 2.8.4 5.6 0 10-4.1 10-9.6S17.6 2 12 2zm6 7.5-2.9 4.6a1.5 1.5 0 0 1-2.2.4l-2.3-1.7a.6.6 0 0 0-.7 0l-3.1 2.4c-.4.3-1-.2-.7-.6l2.9-4.6a1.5 1.5 0 0 1 2.2-.4l2.3 1.7c.2.2.5.2.7 0l3.1-2.4c.4-.3 1 .2.7.6z"/></svg><span id="msOpenTxt"></span></button>
+      <button class="btn ghost" id="msCopyAgain" onclick="msCopyAgain()"></button>
     </div>
   </div>
 </div>
@@ -736,7 +771,7 @@ const CONFIGURED=!SUPABASE_URL.startsWith('YOUR_') && !SUPABASE_ANON_KEY.startsW
 const sb=(CONFIGURED && window.supabase) ? window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY) : null;
 
 const TX={
-  ku:{open:'ئێستا کراوەیە',orTxt:'یان',msBtn:'ناردن بە مێسنجەر',msCopied:'نامەکە کۆپی کرا ✓ لە مێسنجەر Paste بکە و بینێرە',closed:'ئێستا داخراوە',closedMsg:'ڕێستۆرانت ئێستا داخراوە، تکایە دواتر داوا بکە',closedBan:'ئێستا داخراوین — دەتوانیت مێنیوەکە ببینیت',na:'بەردەست نییە',naMsg:'ئەم خواردنە ئێستا بەردەست نییە',tagline:'تامێکی نوێ، کاتێکی خۆش',sub:'خواردنەکانت هەڵبژێرە و ڕاستەوخۆ بە واتسئەپ داوای بکە.',cta:'بینینی مێنیو',nyTo:'ماوە بۆ ساڵی',d:'ڕۆژ',h:'کاتژمێر',m:'خولەک',sec:'چرکە',nyTap:'دەستی لێبدە بۆ ئاگربازی 🎆',nyNow:'بەخێربێیت',
+  ku:{open:'ئێستا کراوەیە',msgTitle:'داواکارییەکەت کۆپی کرا',msgSub:'لە مێسنجەر تەنها ئەم سێ هەنگاوە بکە:',msS1:'دەست لە خانەی نووسین دابگرە',msS1b:'لە خوارەوەی چاتەکە',msS2:'Paste هەڵبژێرە',msS2b:'داواکارییەکەت خۆی دەنووسرێت',msS3:'بینێرە',msS3b:'دوگمەی ناردن دابگرە',msOpen:'کردنەوەی مێسنجەر',msAgain:'دووبارە کۆپی بکەرەوە',msAgainOk:'✓ کۆپی کرا',orTxt:'یان',msBtn:'ناردن بە مێسنجەر',msCopied:'نامەکە کۆپی کرا ✓ لە مێسنجەر Paste بکە و بینێرە',closed:'ئێستا داخراوە',closedMsg:'ڕێستۆرانت ئێستا داخراوە، تکایە دواتر داوا بکە',closedBan:'ئێستا داخراوین — دەتوانیت مێنیوەکە ببینیت',na:'بەردەست نییە',naMsg:'ئەم خواردنە ئێستا بەردەست نییە',tagline:'تامێکی نوێ، کاتێکی خۆش',sub:'خواردنەکانت هەڵبژێرە و ڕاستەوخۆ بە واتسئەپ داوای بکە.',cta:'بینینی مێنیو',nyTo:'ماوە بۆ ساڵی',d:'ڕۆژ',h:'کاتژمێر',m:'خولەک',sec:'چرکە',nyTap:'دەستی لێبدە بۆ ئاگربازی 🎆',nyNow:'بەخێربێیت',
     addr:'رێگای گشتی رواندز - تەنیشت کۆسار پڵەس',cur:'دینار',from:'لە',search:'گەڕان بۆ خواردن...',items:'خواردن',
     noRes:'هیچ خواردنێک نەدۆزرایەوە',notice:'ئاگاداربە نرخەکان گۆڕدراون',size:'قەبارە هەڵبژێرە',qty:'ژمارە',
     add:'زیادکردن',added:'زیاد کرا بۆ داواکاری ✓',view:'بینینی داواکاری',order:'داواکارییەکەت',clear:'سڕینەوەی هەموو',
@@ -745,7 +780,7 @@ const TX={
     locWait:'⏳ چاوەڕێ بکە...',locErr:'نەتوانرا شوێنەکەت وەربگیرێت',send:'ناردنی داواکاری بە واتسئەپ',
     errName:'تکایە ناوت بنووسە',errPhone:'ژمارەی مۆبایل دروست نییە',errAddr:'تکایە ناونیشانەکەت بنووسە',empty:'داواکارییەکەت بەتاڵە',
     sent:'واتسئەپ کرایەوە — تەنها دوگمەی ناردن دابگرە',hint:'دوای کلیک، واتسئەپ دەکرێتەوە و داواکارییەکەت ئامادەیە بۆ ناردن.',clearQ:'هەموو داواکارییەکە بسڕدرێتەوە؟'},
-  ar:{open:'مفتوح الآن',orTxt:'أو',msBtn:'إرسال عبر ماسنجر',msCopied:'تم نسخ الطلب ✓ الصقه في ماسنجر وأرسله',closed:'مغلق الآن',closedMsg:'المطعم مغلق الآن، يرجى الطلب لاحقاً',closedBan:'نحن مغلقون الآن — يمكنك تصفح القائمة',na:'غير متوفر',naMsg:'هذا الصنف غير متوفر حالياً',tagline:'طعم جديد، وقت ممتع',sub:'اختر أطباقك واطلب مباشرة عبر واتساب.',cta:'تصفح القائمة',nyTo:'باقي على عام',d:'يوم',h:'ساعة',m:'دقيقة',sec:'ثانية',nyTap:'اضغط لمشاهدة الألعاب النارية 🎆',nyNow:'أهلاً',
+  ar:{open:'مفتوح الآن',msgTitle:'تم نسخ طلبك',msgSub:'في ماسنجر قم بهذه الخطوات الثلاث فقط:',msS1:'اضغط مطولاً على خانة الكتابة',msS1b:'في أسفل المحادثة',msS2:'اختر لصق (Paste)',msS2b:'سيظهر طلبك تلقائياً',msS3:'أرسل',msS3b:'اضغط زر الإرسال',msOpen:'فتح ماسنجر',msAgain:'انسخ مرة أخرى',msAgainOk:'✓ تم النسخ',orTxt:'أو',msBtn:'إرسال عبر ماسنجر',msCopied:'تم نسخ الطلب ✓ الصقه في ماسنجر وأرسله',closed:'مغلق الآن',closedMsg:'المطعم مغلق الآن، يرجى الطلب لاحقاً',closedBan:'نحن مغلقون الآن — يمكنك تصفح القائمة',na:'غير متوفر',naMsg:'هذا الصنف غير متوفر حالياً',tagline:'طعم جديد، وقت ممتع',sub:'اختر أطباقك واطلب مباشرة عبر واتساب.',cta:'تصفح القائمة',nyTo:'باقي على عام',d:'يوم',h:'ساعة',m:'دقيقة',sec:'ثانية',nyTap:'اضغط لمشاهدة الألعاب النارية 🎆',nyNow:'أهلاً',
     addr:'طريق رواندوز العام - بجانب كوسار بلاس',cur:'د.ع',from:'من',search:'ابحث عن طبق...',items:'أصناف',
     noRes:'لا توجد نتائج',notice:'انتبه، تم تغيير الأسعار',size:'اختر الحجم',qty:'الكمية',
     add:'أضف',added:'تمت الإضافة إلى الطلب ✓',view:'عرض الطلب',order:'طلبك',clear:'حذف الكل',
@@ -754,7 +789,7 @@ const TX={
     locWait:'⏳ انتظر...',locErr:'تعذر تحديد الموقع',send:'إرسال الطلب عبر واتساب',
     errName:'يرجى كتابة الاسم',errPhone:'رقم الموبايل غير صحيح',errAddr:'يرجى كتابة العنوان',empty:'طلبك فارغ',
     sent:'تم فتح واتساب — اضغط زر الإرسال فقط',hint:'بعد الضغط يُفتح واتساب وطلبك جاهز للإرسال.',clearQ:'حذف الطلب بالكامل؟'},
-  en:{open:'Open now',orTxt:'or',msBtn:'Send via Messenger',msCopied:'Order copied ✓ paste it in Messenger and send',closed:'Closed now',closedMsg:'We are closed right now — please order later',closedBan:'We are closed now — feel free to browse the menu',na:'Unavailable',naMsg:'This item is not available right now',tagline:'A new taste, a great time',sub:'Pick your favourites and order directly on WhatsApp.',cta:'Explore the menu',nyTo:'Countdown to',d:'Days',h:'Hours',m:'Min',sec:'Sec',nyTap:'Tap for fireworks 🎆',nyNow:'Welcome',
+  en:{open:'Open now',msgTitle:'Your order is copied',msgSub:'In Messenger, just do these three steps:',msS1:'Press and hold the message box',msS1b:'At the bottom of the chat',msS2:'Tap Paste',msS2b:'Your order appears by itself',msS3:'Send it',msS3b:'Tap the send button',msOpen:'Open Messenger',msAgain:'Copy again',msAgainOk:'✓ Copied',orTxt:'or',msBtn:'Send via Messenger',msCopied:'Order copied ✓ paste it in Messenger and send',closed:'Closed now',closedMsg:'We are closed right now — please order later',closedBan:'We are closed now — feel free to browse the menu',na:'Unavailable',naMsg:'This item is not available right now',tagline:'A new taste, a great time',sub:'Pick your favourites and order directly on WhatsApp.',cta:'Explore the menu',nyTo:'Countdown to',d:'Days',h:'Hours',m:'Min',sec:'Sec',nyTap:'Tap for fireworks 🎆',nyNow:'Welcome',
     addr:'Rawanduz Main Road - Next to Kosar Plus',cur:'IQD',from:'from',search:'Search the menu...',items:'items',
     noRes:'No dishes found',notice:'Attention: prices have changed',size:'Choose a size',qty:'Quantity',
     add:'Add',added:'Added to your order ✓',view:'View order',order:'Your order',clear:'Clear all',
@@ -918,6 +953,8 @@ function renderAll(){
   el('coHint').textContent=t('hint');
   el('orTxt').textContent=t('orTxt');
   el('msTxt').textContent=t('msBtn');
+  ['msgTitle','msgSub','msS1','msS1b','msS2','msS2b','msS3','msS3b'].forEach(k=>el(k).textContent=t(k));
+  el('msOpenTxt').textContent=t('msOpen');el('msCopyAgain').textContent=t('msAgain');
   el('altSend').classList.toggle('on',/^\d{5,}$/.test(MESSENGER_ID));
   el('mSizesLbl').textContent=t('size');
   el('mQtyLbl').textContent=t('qty');
@@ -1061,7 +1098,7 @@ function closeNotice(){
 /* ---------- overlays ---------- */
 function openOv(id){el(id).style.display='flex';document.body.style.overflow='hidden';document.body.classList.add('sheet-open')}
 function closeOv(id){el(id).style.display='none';if(![...document.querySelectorAll('.overlay')].some(o=>o.style.display==='flex')){document.body.style.overflow='';document.body.classList.remove('sheet-open')}}
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){['itemOv','cartOv','loginOverlay'].forEach(closeOv)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){['itemOv','cartOv','msOv','loginOverlay'].forEach(closeOv)}});
 
 /* =====================================================
    ITEM SHEET + CART
@@ -1187,6 +1224,18 @@ function openCart(){
   openOv('cartOv');
 }
 
+/* ---------- Messenger guide ---------- */
+let lastMsMsg='';
+function msOpen(){
+  if(lastMsMsg) copyText(lastMsMsg);
+  closeOv('msOv');
+  location.href=`fb-messenger://user-thread/${MESSENGER_ID}`;
+}
+function msCopyAgain(){
+  if(lastMsMsg) copyText(lastMsMsg);
+  el('msCopyAgain').textContent=t('msAgainOk');
+}
+
 /* ---------- copy to clipboard ---------- */
 function copyText(txt){
   const fallback=()=>{
@@ -1266,9 +1315,10 @@ function sendOrder(via){
   if(via==='ms'){
     // the order is copied, then the Messenger app opens straight on the restaurant's chat
     copyText(msg);
+    lastMsMsg=msg;
     closeOv('cartOv');
-    toast(t('msCopied'),8000);
-    location.href=`fb-messenger://user-thread/${MESSENGER_ID}`;
+    el('msCopyAgain').textContent=t('msAgain');
+    openOv('msOv');
     return; // keep the order in the cart in case it has to be pasted again
   }
   const url=`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
