@@ -381,7 +381,7 @@ html.xmas{
   --glass:rgba(235,255,245,.05);--glass2:rgba(235,255,245,.09);--line:rgba(220,255,235,.11);--line2:rgba(220,255,235,.22);
   --ink:#f2fbf5;--ink2:#cfe6d8;--muted:#8fb3a0;
   --e1:#2fbf71;--e2:#a8f0c6;--e3:#d6303a;
-  --ember:linear-gradient(135deg,#17834a 0%,#2fbf71 50%,#c9f7dc 100%);
+  --ember:linear-gradient(135deg,#0d6234 0%,#178a49 50%,#27b265 100%);
   --surface:#0b1f16;--surface2:#12291f;
 }
 .xmas body::before{background:
@@ -399,12 +399,14 @@ html.xmas{
   background-size:220px 260px,300px 240px,260px 320px,340px 300px,180px 200px,280px 360px;background-attachment:fixed}
 .xmas .sparks{display:none}
 .xmas .mark,.xmas .langs button.on,.xmas .cta,.xmas .chip.on,.xmas .add,.xmas .cartbar .cnt,.xmas .btn.primary,.xmas .sz.on,
-.xmas .abtn.gold,.xmas .seg button.on,.xmas .edit-chip,.xmas .toast{color:#04210f}
+.xmas .abtn.gold,.xmas .seg button.on,.xmas .edit-chip,.xmas .toast{color:#fff}
+.xmas .chip.on .ce{background:rgba(255,255,255,.16)}
+.xmas .cta,.xmas .btn.primary,.xmas .chip.on,.xmas .sz.on,.xmas .add,.xmas .langs button.on{text-shadow:0 1px 1px rgba(0,0,0,.25)}
 .xmas .mark{box-shadow:0 0 0 3px rgba(47,191,113,.2),0 6px 20px rgba(47,191,113,.45)}
 .xmas .hero h1{background-image:linear-gradient(100deg,#ffffff 0%,#d9fbe8 25%,#7fe0a8 50%,#ffffff 75%,#e6fff1 100%);filter:drop-shadow(0 10px 40px rgba(47,191,113,.35))}
 .xmas .stage .glow{background:radial-gradient(circle,rgba(47,191,113,.5),rgba(255,255,255,.08) 55%,transparent 70%)}
 .xmas .plate{box-shadow:0 0 0 8px rgba(255,255,255,.07),0 0 0 9px var(--line2),0 40px 70px rgba(0,0,0,.6),0 0 90px rgba(47,191,113,.3)}
-.xmas .cta,.xmas .chip.on,.xmas .add,.xmas .btn.primary,.xmas .sz.on{box-shadow:0 12px 30px rgba(47,191,113,.38),inset 0 1px 0 rgba(255,255,255,.5)}
+.xmas .cta,.xmas .chip.on,.xmas .add,.xmas .btn.primary,.xmas .sz.on{box-shadow:0 12px 30px rgba(23,138,73,.4),inset 0 1px 0 rgba(255,255,255,.22)}
 .xmas .marquee{background:linear-gradient(90deg,#17834a,#2fbf71,#17834a);box-shadow:0 20px 50px rgba(47,191,113,.25)}
 .xmas .mq-t span{color:#f2fff7}
 .xmas .mq-t span::after{content:'❄';opacity:.9}
@@ -478,6 +480,25 @@ html.light .sh-closed{color:#b3202f}
 .paste-chip{margin-top:6px;direction:ltr;font-size:12px;font-weight:700;color:#111;background:#f2f2f2;border-radius:8px;padding:4px 10px;
   box-shadow:0 4px 12px rgba(0,0,0,.3);position:relative}
 .paste-chip::after{content:'';position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:#f2f2f2}
+.credit{position:relative;max-width:380px;margin:30px auto 0;padding:22px 18px 20px;border-radius:26px;text-align:center;
+  background:linear-gradient(160deg,var(--glass2),var(--glass));border:1px solid var(--line)}
+.credit::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:linear-gradient(140deg,rgba(255,255,255,.35),transparent 35%,transparent 65%,rgba(255,255,255,.2));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.cr-lbl{display:block;font-size:10.5px;font-weight:800;letter-spacing:.14em;color:var(--muted)}
+.cr-name{display:block;margin-top:4px;font-size:24px;font-weight:900;letter-spacing:.01em;direction:ltr;
+  background:var(--ember);-webkit-background-clip:text;background-clip:text;color:transparent}
+.xmas .cr-name{background:linear-gradient(135deg,#ffffff,#7fe0a8);-webkit-background-clip:text;background-clip:text}
+.cr-txt{font-size:12.5px;color:var(--ink2);margin:8px auto 0;max-width:290px;line-height:1.7}
+.cr-links{display:flex;justify-content:center;gap:12px;margin-top:16px}
+.cr{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;color:#fff;transition:transform .2s;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.cr:active{transform:scale(.9)}
+@media(hover:hover){.cr:hover{transform:translateY(-3px)}}
+.cr svg{width:23px;height:23px}
+.cr.ig{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285aeb 90%)}
+.cr.wa{background:#25d366}
+.cr.fb{background:#1877f2}
+.cr.tg{background:#29a9eb}
 </style>
 </head>
 <body>
@@ -520,7 +541,7 @@ html.light .sh-closed{color:#b3202f}
       <a href="tel:07513838030"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span dir="ltr">0751 383 8030</span></a>
       <span class="chipx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span id="heroAddr"></span></span>
     </div>
-    <a class="cta" href="#menu"><span id="ctaTxt"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+    <a class="cta" href="#menu" onclick="event.preventDefault();el('menu').scrollIntoView({behavior:'smooth'})"><span id="ctaTxt"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
     <div class="countdown ny" id="countdown"></div>
   </div>
 </section>
@@ -551,6 +572,17 @@ html.light .sh-closed{color:#b3202f}
     <span class="chipx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span id="ftAddr"></span></span>
   </div>
   <p class="copy">© <span id="yr"></span> ARAN RESTAURANT</p>
+  <div class="credit">
+    <span class="cr-lbl" id="crLbl"></span>
+    <b class="cr-name">Aland Yaseen</b>
+    <p class="cr-txt" id="crTxt"></p>
+    <div class="cr-links">
+      <a class="cr ig" href="https://instagram.com/aland047" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+      <a class="cr wa" href="https://wa.me/9647821167898?text=%D8%B3%DA%B5%D8%A7%D9%88%20%D8%A6%D8%A7%D9%84%DB%95%D9%86%D8%AF%D8%8C%20%D9%85%DB%8E%D9%86%DB%8C%D9%88%DB%8C%20%D8%A6%D8%A7%D8%B1%D8%A7%D9%86%D9%85%20%D8%A8%DB%8C%D9%86%DB%8C%20%D9%88%20%D8%AF%DB%95%D9%85%DB%95%D9%88%DB%8E%D8%AA%20%D8%B4%D8%AA%DB%8E%DA%A9%DB%8C%20%D9%88%D8%A7%D9%85%20%D8%A8%DB%86%20%D8%AF%D8%B1%D9%88%D8%B3%D8%AA%20%D8%A8%DA%A9%DB%95%DB%8C%D8%AA" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.4.2-.7.1a8.2 8.2 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.6l.5-.6.3-.5v-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.4 13.4 0 0 0 5.2 4.6c.7.3 1.3.5 1.7.6a4.2 4.2 0 0 0 1.9.1 3.2 3.2 0 0 0 2.1-1.5 2.6 2.6 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.3zM12 21.8a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.3A11.8 11.8 0 0 0 1.8 17.7L.1 24l6.4-1.7A11.8 11.8 0 0 0 23.8 12a11.7 11.7 0 0 0-3.4-8.5z"/></svg></a>
+      <a class="cr fb" href="https://www.facebook.com/profile.php?id=100021545238287" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8.5V6.8c0-.8.2-1.3 1.4-1.3H17V2.2A21 21 0 0 0 14.6 2C12.2 2 10.6 3.5 10.6 6.2v2.3H8v3.6h2.6V22H14v-9.9h2.7l.4-3.6H14z"/></svg></a>
+      <a class="cr tg" href="https://t.me/+9647821167898" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 3.3 2.9 10.5c-1.3.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.8.8.4 0 .6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.2-15c.3-1.3-.5-1.9-1.4-1.6zM9.2 13.2l9.4-5.9c.4-.3.8-.1.5.2l-8 7.3-.3 3.4-1.6-5z"/></svg></a>
+    </div>
+  </div>
 </footer>
 
 <!-- CART BAR -->
@@ -771,7 +803,7 @@ const CONFIGURED=!SUPABASE_URL.startsWith('YOUR_') && !SUPABASE_ANON_KEY.startsW
 const sb=(CONFIGURED && window.supabase) ? window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY) : null;
 
 const TX={
-  ku:{open:'ئێستا کراوەیە',msgTitle:'داواکارییەکەت کۆپی کرا',msgSub:'لە مێسنجەر تەنها ئەم سێ هەنگاوە بکە:',msS1:'دەست لە خانەی نووسین دابگرە',msS1b:'لە خوارەوەی چاتەکە',msS2:'Paste هەڵبژێرە',msS2b:'داواکارییەکەت خۆی دەنووسرێت',msS3:'بینێرە',msS3b:'دوگمەی ناردن دابگرە',msOpen:'کردنەوەی مێسنجەر',msAgain:'دووبارە کۆپی بکەرەوە',msAgainOk:'✓ کۆپی کرا',orTxt:'یان',msBtn:'ناردن بە مێسنجەر',msCopied:'نامەکە کۆپی کرا ✓ لە مێسنجەر Paste بکە و بینێرە',closed:'ئێستا داخراوە',closedMsg:'ڕێستۆرانت ئێستا داخراوە، تکایە دواتر داوا بکە',closedBan:'ئێستا داخراوین — دەتوانیت مێنیوەکە ببینیت',na:'بەردەست نییە',naMsg:'ئەم خواردنە ئێستا بەردەست نییە',tagline:'تامێکی نوێ، کاتێکی خۆش',sub:'خواردنەکانت هەڵبژێرە و ڕاستەوخۆ بە واتسئەپ داوای بکە.',cta:'بینینی مێنیو',nyTo:'ماوە بۆ ساڵی',d:'ڕۆژ',h:'کاتژمێر',m:'خولەک',sec:'چرکە',nyTap:'دەستی لێبدە بۆ ئاگربازی 🎆',nyNow:'بەخێربێیت',
+  ku:{open:'ئێستا کراوەیە',crLbl:'دیزاین و دروستکردنی',crTxt:'دەتەوێت مێنیو یان سیستەمێکی وا بۆ کارەکەت دروست بکەم؟ پەیوەندیم پێوە بکە',msgTitle:'داواکارییەکەت کۆپی کرا',msgSub:'لە مێسنجەر تەنها ئەم سێ هەنگاوە بکە:',msS1:'دەست لە خانەی نووسین دابگرە',msS1b:'لە خوارەوەی چاتەکە',msS2:'Paste هەڵبژێرە',msS2b:'داواکارییەکەت خۆی دەنووسرێت',msS3:'بینێرە',msS3b:'دوگمەی ناردن دابگرە',msOpen:'کردنەوەی مێسنجەر',msAgain:'دووبارە کۆپی بکەرەوە',msAgainOk:'✓ کۆپی کرا',orTxt:'یان',msBtn:'ناردن بە مێسنجەر',msCopied:'نامەکە کۆپی کرا ✓ لە مێسنجەر Paste بکە و بینێرە',closed:'ئێستا داخراوە',closedMsg:'ڕێستۆرانت ئێستا داخراوە، تکایە دواتر داوا بکە',closedBan:'ئێستا داخراوین — دەتوانیت مێنیوەکە ببینیت',na:'بەردەست نییە',naMsg:'ئەم خواردنە ئێستا بەردەست نییە',tagline:'تامێکی نوێ، کاتێکی خۆش',sub:'خواردنەکانت هەڵبژێرە و ڕاستەوخۆ بە واتسئەپ داوای بکە.',cta:'بینینی مێنیو',nyTo:'ماوە بۆ ساڵی',d:'ڕۆژ',h:'کاتژمێر',m:'خولەک',sec:'چرکە',nyTap:'دەستی لێبدە بۆ ئاگربازی 🎆',nyNow:'بەخێربێیت',
     addr:'رێگای گشتی رواندز - تەنیشت کۆسار پڵەس',cur:'دینار',from:'لە',search:'گەڕان بۆ خواردن...',items:'خواردن',
     noRes:'هیچ خواردنێک نەدۆزرایەوە',notice:'ئاگاداربە نرخەکان گۆڕدراون',size:'قەبارە هەڵبژێرە',qty:'ژمارە',
     add:'زیادکردن',added:'زیاد کرا بۆ داواکاری ✓',view:'بینینی داواکاری',order:'داواکارییەکەت',clear:'سڕینەوەی هەموو',
@@ -780,7 +812,7 @@ const TX={
     locWait:'⏳ چاوەڕێ بکە...',locErr:'نەتوانرا شوێنەکەت وەربگیرێت',send:'ناردنی داواکاری بە واتسئەپ',
     errName:'تکایە ناوت بنووسە',errPhone:'ژمارەی مۆبایل دروست نییە',errAddr:'تکایە ناونیشانەکەت بنووسە',empty:'داواکارییەکەت بەتاڵە',
     sent:'واتسئەپ کرایەوە — تەنها دوگمەی ناردن دابگرە',hint:'دوای کلیک، واتسئەپ دەکرێتەوە و داواکارییەکەت ئامادەیە بۆ ناردن.',clearQ:'هەموو داواکارییەکە بسڕدرێتەوە؟'},
-  ar:{open:'مفتوح الآن',msgTitle:'تم نسخ طلبك',msgSub:'في ماسنجر قم بهذه الخطوات الثلاث فقط:',msS1:'اضغط مطولاً على خانة الكتابة',msS1b:'في أسفل المحادثة',msS2:'اختر لصق (Paste)',msS2b:'سيظهر طلبك تلقائياً',msS3:'أرسل',msS3b:'اضغط زر الإرسال',msOpen:'فتح ماسنجر',msAgain:'انسخ مرة أخرى',msAgainOk:'✓ تم النسخ',orTxt:'أو',msBtn:'إرسال عبر ماسنجر',msCopied:'تم نسخ الطلب ✓ الصقه في ماسنجر وأرسله',closed:'مغلق الآن',closedMsg:'المطعم مغلق الآن، يرجى الطلب لاحقاً',closedBan:'نحن مغلقون الآن — يمكنك تصفح القائمة',na:'غير متوفر',naMsg:'هذا الصنف غير متوفر حالياً',tagline:'طعم جديد، وقت ممتع',sub:'اختر أطباقك واطلب مباشرة عبر واتساب.',cta:'تصفح القائمة',nyTo:'باقي على عام',d:'يوم',h:'ساعة',m:'دقيقة',sec:'ثانية',nyTap:'اضغط لمشاهدة الألعاب النارية 🎆',nyNow:'أهلاً',
+  ar:{open:'مفتوح الآن',crLbl:'تصميم وتطوير',crTxt:'تريد قائمة أو نظاماً مثل هذا لعملك؟ تواصل معي',msgTitle:'تم نسخ طلبك',msgSub:'في ماسنجر قم بهذه الخطوات الثلاث فقط:',msS1:'اضغط مطولاً على خانة الكتابة',msS1b:'في أسفل المحادثة',msS2:'اختر لصق (Paste)',msS2b:'سيظهر طلبك تلقائياً',msS3:'أرسل',msS3b:'اضغط زر الإرسال',msOpen:'فتح ماسنجر',msAgain:'انسخ مرة أخرى',msAgainOk:'✓ تم النسخ',orTxt:'أو',msBtn:'إرسال عبر ماسنجر',msCopied:'تم نسخ الطلب ✓ الصقه في ماسنجر وأرسله',closed:'مغلق الآن',closedMsg:'المطعم مغلق الآن، يرجى الطلب لاحقاً',closedBan:'نحن مغلقون الآن — يمكنك تصفح القائمة',na:'غير متوفر',naMsg:'هذا الصنف غير متوفر حالياً',tagline:'طعم جديد، وقت ممتع',sub:'اختر أطباقك واطلب مباشرة عبر واتساب.',cta:'تصفح القائمة',nyTo:'باقي على عام',d:'يوم',h:'ساعة',m:'دقيقة',sec:'ثانية',nyTap:'اضغط لمشاهدة الألعاب النارية 🎆',nyNow:'أهلاً',
     addr:'طريق رواندوز العام - بجانب كوسار بلاس',cur:'د.ع',from:'من',search:'ابحث عن طبق...',items:'أصناف',
     noRes:'لا توجد نتائج',notice:'انتبه، تم تغيير الأسعار',size:'اختر الحجم',qty:'الكمية',
     add:'أضف',added:'تمت الإضافة إلى الطلب ✓',view:'عرض الطلب',order:'طلبك',clear:'حذف الكل',
@@ -789,7 +821,7 @@ const TX={
     locWait:'⏳ انتظر...',locErr:'تعذر تحديد الموقع',send:'إرسال الطلب عبر واتساب',
     errName:'يرجى كتابة الاسم',errPhone:'رقم الموبايل غير صحيح',errAddr:'يرجى كتابة العنوان',empty:'طلبك فارغ',
     sent:'تم فتح واتساب — اضغط زر الإرسال فقط',hint:'بعد الضغط يُفتح واتساب وطلبك جاهز للإرسال.',clearQ:'حذف الطلب بالكامل؟'},
-  en:{open:'Open now',msgTitle:'Your order is copied',msgSub:'In Messenger, just do these three steps:',msS1:'Press and hold the message box',msS1b:'At the bottom of the chat',msS2:'Tap Paste',msS2b:'Your order appears by itself',msS3:'Send it',msS3b:'Tap the send button',msOpen:'Open Messenger',msAgain:'Copy again',msAgainOk:'✓ Copied',orTxt:'or',msBtn:'Send via Messenger',msCopied:'Order copied ✓ paste it in Messenger and send',closed:'Closed now',closedMsg:'We are closed right now — please order later',closedBan:'We are closed now — feel free to browse the menu',na:'Unavailable',naMsg:'This item is not available right now',tagline:'A new taste, a great time',sub:'Pick your favourites and order directly on WhatsApp.',cta:'Explore the menu',nyTo:'Countdown to',d:'Days',h:'Hours',m:'Min',sec:'Sec',nyTap:'Tap for fireworks 🎆',nyNow:'Welcome',
+  en:{open:'Open now',crLbl:'DESIGNED & BUILT BY',crTxt:'Want a menu or system like this for your business? Get in touch',msgTitle:'Your order is copied',msgSub:'In Messenger, just do these three steps:',msS1:'Press and hold the message box',msS1b:'At the bottom of the chat',msS2:'Tap Paste',msS2b:'Your order appears by itself',msS3:'Send it',msS3b:'Tap the send button',msOpen:'Open Messenger',msAgain:'Copy again',msAgainOk:'✓ Copied',orTxt:'or',msBtn:'Send via Messenger',msCopied:'Order copied ✓ paste it in Messenger and send',closed:'Closed now',closedMsg:'We are closed right now — please order later',closedBan:'We are closed now — feel free to browse the menu',na:'Unavailable',naMsg:'This item is not available right now',tagline:'A new taste, a great time',sub:'Pick your favourites and order directly on WhatsApp.',cta:'Explore the menu',nyTo:'Countdown to',d:'Days',h:'Hours',m:'Min',sec:'Sec',nyTap:'Tap for fireworks 🎆',nyNow:'Welcome',
     addr:'Rawanduz Main Road - Next to Kosar Plus',cur:'IQD',from:'from',search:'Search the menu...',items:'items',
     noRes:'No dishes found',notice:'Attention: prices have changed',size:'Choose a size',qty:'Quantity',
     add:'Add',added:'Added to your order ✓',view:'View order',order:'Your order',clear:'Clear all',
@@ -936,6 +968,7 @@ function renderAll(){
   if(hp&&el('heroPlate').dataset.src!==hp.img){el('heroPlate').dataset.src=hp.img;el('heroPlate').style.opacity=1;el('heroPlate').src=hp.img}
   el('heroAddr').textContent=t('addr');
   el('ftAddr').textContent=t('addr');
+  el('crLbl').textContent=t('crLbl');el('crTxt').textContent=t('crTxt');
   el('noticeText').textContent=t('notice');
   el('q').placeholder=t('search');
   el('cbTxt').textContent=t('view');
@@ -1754,6 +1787,12 @@ function makeOrnaments(){
   const list=[[5,70,22,'#e5321f'],[15,120,16,'#ffc252','✦'],[24,48,18,'#ffc252'],[78,56,18,'#ff6a1f'],[87,128,24,'#ffc252'],[95,80,14,'#e5321f','✦']];
   o.innerHTML=list.map(([x,l,sz,c,st],i)=>`<span class="orn" style="left:${x}%;--l:${l}px;--s:${sz}px;--c:${c};animation-delay:-${i*0.7}s;animation-duration:${3.8+i*0.4}s"><i class="${st?'star':''}">${st||''}</i></span>`).join('');
 }
+
+/* always open at the top of the page (not where the visitor was last time, and not at #menu) */
+try{history.scrollRestoration='manual'}catch(e){}
+if(location.hash==='#menu'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+scrollTo(0,0);
+addEventListener('pageshow',e=>{if(e.persisted)scrollTo(0,0)});
 
 /* ---------------- START ---------------- */
 async function init(){
